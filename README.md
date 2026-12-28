@@ -29,4 +29,4 @@ streamlit run "app (3).py"
 - `Project Report.pdf`: written report
 - `Disease.png`, `detection.png`: screenshots of the app
 
-This was a group project. I worked on it with Nitish Raj Vinnakota.
+This was a group project.
