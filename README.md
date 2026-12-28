@@ -1,99 +1,32 @@
-# 🌿 Plant Disease Detection Using CNN + Streamlit  
+# Plant disease detection with a CNN
 
----
+A convolutional network that classifies leaf photos into 38 plant disease classes (apple scab, tomato late blight, grape black rot and so on, plus healthy leaves), and a Streamlit app for uploading a photo and getting the class name.
 
-## 🔍 Project Overview
+## Data
 
-This project builds a **Convolutional Neural Network (CNN)** that accurately classifies plant diseases based on leaf images. It further integrates the model into a **Streamlit web application** that allows users to upload an image and get instant predictions.
+The New Plant Diseases Dataset from Kaggle (`vipoooool/new-plant-diseases-dataset`), downloaded in the notebook with `kagglehub`. The train folder gives 63,282 images after holding out 10% for validation, and the valid folder (17,572 images) is the test set. Images are resized to 224x224.
 
-With over 38 plant disease categories, this system provides a practical solution to aid farmers and researchers in diagnosing plant diseases early, promoting **sustainable agriculture**.
+## What the notebook does
 
----
+- Loads the images with `ImageDataGenerator`, with rotation and flips on the training set and rescaling only on validation and test.
+- Builds a CNN from scratch: four convolution layers (32, 64, 128 and 256 filters, kernel sizes 7, 5, 3 and 3), max pooling after the first three, then dense layers of 128 and 64 and a 38-way softmax. About 26 million parameters.
+- Trains for 5 epochs with early stopping, checkpointing and learning rate reduction on validation loss.
+- Test results: 92.7% accuracy, 93.7% precision, 91.8% recall.
 
-## 🎯 Problem Statement
+## Running the app
 
-> Design and deploy an image classification model that can detect a variety of plant diseases across multiple crops with high accuracy using computer vision.
+The app needs the trained model. The notebook saves it as `cnn_model.keras`, so save it as `plant_disease_cnn_model.keras` or change the filename in `app.py`.
 
----
+```
+pip install streamlit tensorflow numpy opencv-python pillow
+streamlit run "app (3).py"
+```
 
-## 🌱 Dataset
+## Files
 
-- **Type:** Plant Village Dataset (multi-class image dataset)  
-- **Classes:** 38 different categories (e.g. Tomato Leaf Mold, Apple Scab, Corn Rust, etc.)  
-- **Labels:** Healthy vs diseased (crop-specific)  
-- **Images:** Preprocessed to `224x224` resolution
-- **Dataset:** https://www.kaggle.com/datasets/vipoooool/new-plant-diseases-dataset
+- `Plant_Disease_Detection.ipynb`: training notebook
+- `app (3).py`: Streamlit app
+- `Project Report.pdf`: written report
+- `Disease.png`, `detection.png`: screenshots of the app
 
----
-
-## 🧠 Model Architecture
-
-- **Framework:** TensorFlow / Keras  
-- **Model:** Custom CNN  
-  - Conv2D → MaxPooling → Dropout → Flatten → Dense  
-- **Activation:** ReLU, Softmax  
-- **Loss Function:** Categorical Crossentropy  
-- **Optimizer:** Adam  
-- **Input Shape:** `(224, 224, 3)`
-- **Model:** https://drive.google.com/file/d/1gTUllvoZMRP4HBXMK7TBv2YhqZHXVjyl/view?usp=share_link
-
----
-
-## 🧪 Evaluation Metrics
-
-- Training Accuracy  
-- Validation Accuracy  
-- Loss Curves  
-- Test accuracy over unseen images
-
----
-
-## 🧰 Tech Stack
-
-- `Python`  
-- `TensorFlow / Keras`  
-- `NumPy`, `OpenCV`, `PIL`  
-- `Streamlit` for deployment  
-- `Matplotlib` for visualization  
-
----
-
-## 🚀 Features of Streamlit Web App
-
-- 📤 Upload an image of a diseased leaf  
-- ⚙️ CNN model classifies it into one of 38 categories  
-- ✅ Prediction displayed with disease name  
-- 🖼️ Optional image preview
-
----
-
-### ✅ How to Run the App:
-
- Install required libraries
-pip install -r requirements.txt
-
- Run the app
-streamlit run app.py
-
----
-
-## 🚀 Future Improvements
-
-- 🌐 Deploy the app using **Streamlit Cloud**, **Render**, or **Hugging Face Spaces**
-- 📊 Add **confidence scores** and visual explanations using Grad-CAM
-- 📱 Convert the model to **TensorFlow Lite (TFLite)** for mobile deployment
-- 🌍 Add multilingual support to increase accessibility for farmers worldwide
-- ⚙️ Integrate with APIs or IoT devices for field-level prediction and alerts
-
----
-
-## 📫 Contact
-
-For collaborations, suggestions, or queries, feel free to reach out:
-
-- 📧 **Email:** nvinnako2@gitam.in  
-- 🔗 **LinkedIn:** [linkedin.com/in/vnr-nitish](https://linkedin.com/in/vnr-nitish)
-
----
-
-> *"Empowering agriculture with AI — one leaf at a time."*
+This was a group project. I worked on it with Nitish Raj Vinnakota.
